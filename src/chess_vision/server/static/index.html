@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chess Vision</title>
+  <link rel="stylesheet" href="/static/style.css?v=5" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Chess Vision</h1>
+    <span class="conn" id="conn">conectando…</span>
+  </header>
+
+  <main class="layout">
+    <section class="streams">
+      <figure class="frame">
+        <figcaption>
+          <span id="frame-title">Cámara</span>
+          <small id="frame-hint">(click para marcar esquinas)</small>
+        </figcaption>
+        <img id="main" src="/stream.mjpg" alt="vista" />
+      </figure>
+    </section>
+
+    <aside class="panel">
+      <section class="card">
+        <h2>Estado</h2>
+        <dl class="kv">
+          <dt>Status</dt><dd id="k-status">—</dd>
+          <dt>Turno</dt><dd id="k-turn">—</dd>
+          <dt>Jugadas</dt><dd id="k-moves">0</dd>
+          <dt>Última</dt><dd id="k-last">—</dd>
+          <dt>Sugerencia</dt><dd id="k-sugg">—</dd>
+          <dt>FEN</dt><dd id="k-fen" class="mono">—</dd>
+        </dl>
+      </section>
+
+      <section class="card">
+        <h2>Tablero</h2>
+        <div class="row">
+          <button data-action="redetect_corners">Re-detectar esquinas</button>
+          <button data-action="reset" class="danger">Reset completo</button>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="t-bboxes" data-action="toggle_bboxes" />
+          <span>Mostrar bounding boxes</span>
+        </label>
+        <label class="toggle" id="peek-row" hidden>
+          <input type="checkbox" id="t-peek" />
+          <span>Ver cámara original</span>
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>Partida</h2>
+        <div class="row">
+          <button data-action="toggle_turn">Cambiar turno</button>
+          <button data-action="rebase">Rebase a posición actual</button>
+        </div>
+        <div class="row">
+          <button data-action="save_pgn" class="primary">Guardar PGN</button>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="t-voice" />
+          <span>Anunciar jugada por voz</span>
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>Reglas</h2>
+        <label class="toggle">
+          <input type="checkbox" id="r-castling" data-setting="allow_castling" />
+          <span>Permitir enroques</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="r-enpassant" data-setting="allow_en_passant" />
+          <span>Permitir captura al paso</span>
+        </label>
+      </section>
+    </aside>
+  </main>
+
+  <script src="/static/app.js?v=5"></script>
+</body>
+</html>

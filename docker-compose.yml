@@ -1,0 +1,17 @@
+services:
+  chess-vision:
+    build: .
+    image: chess-vision:latest
+    container_name: chess-vision
+    ports:
+      - "127.0.0.1:8000:8000"
+    devices:
+      - "/dev/video0:/dev/video0"
+    volumes:
+      - ./weights.pt:/app/weights.pt:ro
+      - ./config:/app/config
+      - ./partidas:/app/partidas
+    environment:
+      - CHESS_VISION_HOST=0.0.0.0
+      - CHESS_VISION_PORT=8000
+    restart: unless-stopped

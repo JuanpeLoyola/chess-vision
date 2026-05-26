@@ -1,0 +1,33 @@
+# Entornos virtuales y cachés
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Control de versiones / IDE
+.git/
+.gitignore
+.vscode/
+.idea/
+
+# Datos y artefactos pesados (montados por volumen o no necesarios en runtime)
+weights.pt
+*.pt
+*.pth
+*.onnx
+*.engine
+partidas/
+
+# Tests no se ejecutan en el contenedor
+tests/
+
+# Logs y temporales
+*.log
+*.tmp
+.env
+.env.*
+.DS_Store

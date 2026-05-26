@@ -1,0 +1,67 @@
+# Rutas a los modelos y ejecutables externos
+yolo_model_path: "weights_v6.pt"
+yolo_conf_threshold: 0.5   # Confianza mínima para aceptar una detección
+bbox_anchor_y: 0.9         # Fracción vertical del bbox usada como base de la pieza
+                           # (0.5 = centro, 1.0 = borde inferior puro;
+                           #  bajar a 0.7-0.8 si la cámara está muy inclinada)
+stockfish_path: "/usr/games/stockfish"
+
+# Cámara
+camera_id: 3
+camera_width: 1280
+camera_height: 720
+
+# Tamaño de la imagen rectificada del tablero (píxeles, cuadrado)
+board_size_px: 640
+
+# Estabilizador temporal
+buffer_size: 30        # Número de frames en el buffer de votación
+vote_threshold: 0.55   # Fracción mínima de frames para considerar una pieza presente
+stable_seconds: 1.5    # Segundos sin cambios para declarar la posición estable
+
+# Detección de movimiento (evita correr YOLO cuando el tablero no cambia)
+motion_threshold: 2.0  # Diferencia media absoluta (0-255) sobre el board_view rectificado
+                       # para considerar que hay movimiento. Subir si hay falsos positivos
+                       # por ruido de cámara/luz; bajar si pierde movimientos lentos.
+
+# Detección automática de esquinas (heurística clásica al arrancar)
+auto_detect_corners: false  # Si false, siempre se exigen los 4 clicks manuales.
+
+# Forzar exactamente un rey por color en el estado del tablero. Mitiga la
+# confusión rey/reina del modelo para que Stockfish no rechace la posición
+# (STATUS_NO_*_KING). AVISO: si el modelo ve "0 reyes, 2 reinas", promueve a
+# rey la reina de mayor confianza, que puede no ser el rey real -> la posición
+# queda válida pero rey/reina pueden salir intercambiados. Parche temporal,
+# no sustituye reentrenar el modelo.
+enforce_kings: true
+
+# Tipos de pieza que se consideran "rey mal clasificado" cuando no se detecta
+# ningún rey de un color. Se promueve a rey la de mayor confianza. "Q" = reina
+# (confusión típica), "B" = alfil. Cuantos más tipos, más cobertura pero menos
+# fiabilidad (un alfil puede estar en cualquier casilla -> rey mal colocado).
+king_candidate_pieces: ["Q", "B"]
+
+# Motor Stockfish
+stockfish_time_limit_s: 0.5  # Tiempo máximo de análisis por jugada (segundos)
+advisor_cooldown_s: 0.75     # Tiempo mínimo entre dos análisis del mismo FEN
+
+# Logging
+# Valores validos para log_level: DEBUG, INFO, WARNING, ERROR, CRITICAL
+log_level: "INFO"
+log_file: ""  # Vacio = solo consola; ej. "logs/chess_vision.log"
+
+# Mapeo clase YOLO → código de pieza
+# Negras: B,K,N,P,Q,R = 0..5  |  Blancas: B,K,N,P,Q,R = 6..11
+class_id_to_piece:
+  0: "bB"
+  1: "bK"
+  2: "bN"
+  3: "bP"
+  4: "bQ"
+  5: "bR"
+  6: "wB"
+  7: "wK"
+  8: "wN"
+  9: "wP"
+  10: "wQ"
+  11: "wR"
